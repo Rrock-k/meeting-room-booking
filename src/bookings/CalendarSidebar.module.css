@@ -1,0 +1,48 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  --width: 240px;
+  flex: 0 0 var(--width);
+  background: #f8f8f7;
+  border-right: 1px solid #f1f1ef;
+  height: 100%;
+  padding: 8px 8px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.sideTop {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 5px;
+}
+.sideTop h1 {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (min-width: 761px) {
+  .sidebar {
+    transition:
+      margin-left 210ms ease,
+      opacity 160ms ease,
+      visibility 210ms;
+  }
+  .sidebar[data-collapsed='true'] {
+    margin-left: calc(-1 * var(--width));
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .sidebar:has(~ aside:not([inert])) {
+    margin-left: calc(-1 * var(--width));
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.testing {
+  margin-top: auto;
+  padding-top: 16px;
+}

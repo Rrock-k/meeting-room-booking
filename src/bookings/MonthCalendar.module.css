@@ -1,0 +1,80 @@
+.monthCalendar {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 4px;
+}
+.caption {
+  flex: 1;
+  padding-inline-start: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.toolbar [data-icon-button] {
+  width: 30px;
+  height: 30px;
+}
+.toolbar svg {
+  width: 16px;
+  height: 16px;
+}
+.calendar {
+  --cell-size: 31px;
+}
+.calendar th {
+  font-size: 10px;
+  font-weight: 500;
+  color: #787774;
+  height: 22px;
+}
+.calendar td {
+  height: 28px;
+  padding: 0;
+}
+.calendar td button {
+  font-size: 12px;
+  height: 24px;
+  width: 27px;
+  margin: auto;
+  border-radius: 5px;
+}
+.calendar td[data-outside] button {
+  color: #aaa9a7;
+}
+.calendar td.visibleDate {
+  background-color: #ebebe9;
+}
+/* Round the ends of each highlighted run, including across a row break. */
+.calendar td.visibleDate:not(.visibleDate + .visibleDate) {
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
+}
+.calendar td.visibleDate:not(:has(+ .visibleDate)) {
+  border-start-end-radius: 7px;
+  border-end-end-radius: 7px;
+}
+.calendar td[data-selected] button {
+  background: #dededb;
+  color: #282725;
+}
+.calendar td[data-today] button {
+  background: #f04842;
+  color: white;
+}
+.calendar td button:after {
+  display: none;
+}
+@media (max-width: 760px) {
+  .calendar {
+    --cell-size: 35px;
+  }
+  .toolbar [data-icon-button] {
+    width: 36px;
+    height: 36px;
+  }
+}

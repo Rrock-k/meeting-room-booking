@@ -1,0 +1,45 @@
+.aside {
+  --width: 304px;
+  flex: 0 0 var(--width);
+  min-width: 0;
+  background: #fbfbfa;
+  border-left: 1px solid #eee;
+  overflow: auto;
+  transition:
+    margin-right 210ms ease,
+    opacity 160ms ease,
+    visibility 210ms;
+}
+.aside[inert] {
+  margin-right: calc(-1 * var(--width));
+  opacity: 0;
+  visibility: hidden;
+}
+.content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.view {
+  padding: 18px;
+  animation: appear 160ms ease;
+}
+.view header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  color: #787774;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 760px) {
+  .view {
+    padding: 10px 16px 16px;
+  }
+}

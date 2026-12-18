@@ -1,0 +1,30 @@
+.portal {
+  --dialog-duration: 170ms;
+}
+.portal :is([data-slot='alert-dialog-backdrop'], [data-slot='alert-dialog-viewport']) {
+  z-index: 60;
+}
+.portal [data-slot='alert-dialog-backdrop'] {
+  position: fixed;
+  backdrop-filter: none;
+  background: rgb(32 29 25 / 16%);
+  transition: opacity var(--dialog-duration) ease-out;
+}
+.portal [data-slot='alert-dialog-viewport'] {
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.portal [data-slot='alert-dialog-popup'] {
+  overflow: auto;
+  max-height: calc(100dvh - 2rem);
+  transition-duration: var(--dialog-duration);
+}
+.portal [data-slot='alert-dialog-popup']:is([data-starting-style], [data-ending-style]) {
+  scale: 0.97;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}

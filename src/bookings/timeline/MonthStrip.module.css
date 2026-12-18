@@ -1,0 +1,35 @@
+.viewport {
+  margin-inline-start: var(--gutter);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.track {
+  display: flex;
+  width: 300%;
+}
+
+.group {
+  flex: none;
+  padding-block: 3px;
+}
+
+.title {
+  display: block;
+  position: sticky;
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 100%;
+  padding-inline: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #787774;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.title[data-current='true'] {
+  color: #32302c;
+}

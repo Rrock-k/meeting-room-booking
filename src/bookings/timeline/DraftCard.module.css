@@ -1,0 +1,123 @@
+.card {
+  --edge: var(--stripe);
+  --fill: var(--tint);
+  --text: var(--ink);
+  position: absolute;
+  z-index: 4;
+  padding: 0 5px 0 2px;
+  -webkit-touch-callout: none;
+}
+.card[data-blocked='true'] {
+  --edge: #d2433d;
+  --fill: #ffdfdedd;
+  --text: #a62923;
+}
+.card[data-dragging='true'] {
+  z-index: 5;
+}
+.card button {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 5px;
+  color: var(--text);
+  background: var(--fill);
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: left;
+  overflow: hidden;
+  cursor: grab;
+}
+.body strong,
+.body span {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.body strong {
+  font-weight: 600;
+}
+.body span {
+  font-size: 11px;
+}
+.card[data-dragging='true'] .body {
+  cursor: grabbing;
+  box-shadow: 0 4px 12px #1b375829;
+}
+.card[data-blocked='true']:not([data-conflict])[data-dragging='true'] .body {
+  cursor: no-drop;
+}
+.card[data-dragging='true'] .body span {
+  visibility: hidden;
+}
+.body:disabled {
+  cursor: wait;
+}
+.start,
+.end {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset-inline: 2px 5px;
+  height: 16px;
+  cursor: ns-resize;
+}
+.start {
+  top: 0;
+  transform: translateY(-50%);
+}
+.end {
+  bottom: 0;
+  transform: translateY(50%);
+}
+.start::after,
+.end::after {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--edge);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.hint {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--edge);
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 17px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .start,
+  .end {
+    height: 24px;
+  }
+  .start::after,
+  .end::after {
+    width: 14px;
+    height: 14px;
+  }
+  .body {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .body span {
+    font-size: 12px;
+  }
+}

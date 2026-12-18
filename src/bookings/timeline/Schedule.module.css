@@ -1,0 +1,227 @@
+.schedule {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.daysHeading {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  min-height: 36px;
+}
+.dayLabel {
+  flex: 1;
+  color: #787774;
+  font-size: 13px;
+  line-height: 20px;
+  min-width: 0;
+  padding: 4px 0;
+  text-align: center;
+}
+.dayLabel:hover,
+.dayLabel:has([data-today='true']) {
+  color: #32302c;
+}
+.dayLabel span {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.dayLabel [data-today='true'] {
+  background: var(--today);
+  color: #fff;
+  font-weight: 500;
+}
+.zone {
+  width: var(--gutter);
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #787774;
+  text-align: right;
+  padding-right: 8px;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-padding-bottom: var(--bottom-inset);
+}
+.scroll::after {
+  content: '';
+  display: block;
+  height: var(--bottom-inset);
+}
+/* Viewing details shrinks the visible calendar instead of covering it. */
+.scroll[data-viewing-booking] {
+  margin-bottom: var(--bottom-inset);
+  scroll-padding-bottom: 0;
+}
+.scroll[data-viewing-booking]::after {
+  content: none;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  margin: 20px 0;
+  height: max(756px, calc(100% - 40px));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hours {
+  width: var(--gutter);
+  flex-shrink: 0;
+  position: relative;
+  color: #787774;
+  font-size: 11px;
+}
+.hours > * {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.hours strong {
+  color: var(--today);
+  font-weight: 600;
+  background: white;
+}
+.emptyLabel {
+  font-size: 13px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 12px;
+  color: #787774;
+  pointer-events: none;
+}
+.loadError {
+  display: flex;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px #0002;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: #787774;
+  flex-direction: column;
+}
+.status {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64635f;
+  white-space: nowrap;
+  padding: 6px 10px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px #0001;
+  pointer-events: none;
+  z-index: 5;
+}
+.skeleton {
+  flex: 1;
+  position: relative;
+  border-left: 1px solid #eee;
+  background: repeating-linear-gradient(#f2f2f1 0 1px, transparent 1px calc(100% / 9));
+}
+.skeleton::before,
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset-inline: 3px 6px;
+  top: 11.11%;
+  height: 11%;
+  background: #f1f1ef;
+  border-radius: 4px;
+  animation: pulse 1.25s ease-in-out infinite;
+}
+.skeleton::after {
+  top: 55.56%;
+  height: 16%;
+}
+.skeleton:nth-child(even)::before {
+  top: 22.22%;
+  height: 8%;
+}
+.skeleton:nth-child(even)::after {
+  top: 72.22%;
+  height: 11%;
+}
+@media (min-width: 761px) {
+  .daysHeading {
+    min-height: 32px;
+  }
+  .timeline {
+    height: max(684px, calc(100% - 40px));
+  }
+  .hours {
+    font-size: 10px;
+    font-weight: 500;
+  }
+}
+@media (max-width: 760px) {
+  .dayLabel {
+    margin-right: var(--gutter);
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  clip-path: inset(-12px 0);
+}
+.track {
+  display: flex;
+  position: relative;
+  height: 100%;
+  transform: translateX(var(--slide));
+  transition: transform var(--slide-duration) ease-out;
+}
+.preview {
+  display: flex;
+  position: absolute;
+  inset: 0 -100% 0 100%;
+  pointer-events: none;
+}
+.preview[data-side='before'] {
+  inset-inline: -100% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.previewStatus {
+  position: absolute;
+  inset-inline: 2px;
+  top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: #787774;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

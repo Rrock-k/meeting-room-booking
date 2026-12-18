@@ -1,0 +1,30 @@
+.palette {
+  --tint: #d9efff;
+  --ink: #1166a8;
+  --stripe: #359def;
+}
+.palette[data-color='green'] {
+  --tint: #d9f4eb;
+  --ink: #13755d;
+  --stripe: #2ab78d;
+}
+.palette[data-color='orange'] {
+  --tint: #ffe4cc;
+  --ink: #a84a17;
+  --stripe: #f58232;
+}
+.palette[data-color='purple'] {
+  --tint: #efe2ff;
+  --ink: #7940ba;
+  --stripe: #a36aef;
+}
+.palette[data-color='pink'] {
+  --tint: #ffdfed;
+  --ink: #b23a72;
+  --stripe: #ee69a0;
+}
+.palette[data-color='yellow'] {
+  --tint: #fff0bd;
+  --ink: #895b09;
+  --stripe: #f2b21f;
+}

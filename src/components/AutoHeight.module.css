@@ -1,0 +1,8 @@
+.container {
+  overflow: clip;
+  transition: height 200ms ease;
+}
+
+.content {
+  display: flow-root;
+}

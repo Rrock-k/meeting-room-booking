@@ -1,0 +1,48 @@
+.dayColumn {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid #eee;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+}
+.dayColumn[data-weekend='true'] {
+  background: #fbfbfb;
+}
+.dayColumn[data-bookable='true'] {
+  cursor: crosshair;
+}
+.past {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    rgb(55 53 47 / 7%) 0 1px,
+    transparent 1px 7px
+  ), rgb(55 53 47 / 2%);
+}
+.rule {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: #f2f2f1;
+}
+.nowLine {
+  position: absolute;
+  height: 2px;
+  background: var(--today);
+  inset-inline: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.nowLine:before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: inherit;
+}

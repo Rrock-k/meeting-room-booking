@@ -1,0 +1,136 @@
+.form {
+  display: grid;
+  gap: 16px;
+}
+.form input:not([type='radio']),
+.form select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  background: white;
+  color: var(--color-foreground);
+  border: 1px solid #dededb;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px #00000006;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 130ms,
+    box-shadow 130ms;
+}
+.form :is(input:not([type='radio']), select):hover:enabled {
+  border-color: #bdbcb8;
+}
+.form :is(input:not([type='radio']), select):focus:enabled {
+  outline: none;
+  border-color: #2383df;
+  box-shadow: 0 0 0 3px #2383df20;
+}
+.titleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.form .titleField {
+  height: 42px;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.25px;
+}
+.titleField::placeholder {
+  color: #94938f;
+  font-weight: 400;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64635f;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.duration {
+  color: #787774;
+  font-size: 12px;
+  font-weight: 400;
+}
+.timeRange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  color: #93928e;
+}
+.time {
+  position: relative;
+}
+.time select {
+  appearance: none;
+  padding-right: 26px;
+}
+.time svg {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #787774;
+}
+.form input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+.form input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+  margin: 0;
+  padding: 0;
+}
+.problem svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  font-size: 13px;
+  color: #a73b32;
+  background: #fff1ee;
+  border-radius: 6px;
+}
+@media (min-width: 761px) {
+  .form {
+    gap: 18px;
+  }
+  .form input:not([type='radio']),
+  .form select {
+    height: 34px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 650px) and (max-width: 760px) {
+  .form {
+    gap: 10px;
+  }
+}
+
+.saving {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.form[aria-busy='true'] button[type='submit'] {
+  opacity: 1;
+  cursor: wait;
+}

@@ -1,0 +1,30 @@
+.portal [data-slot='drawer-backdrop'] {
+  position: fixed;
+  backdrop-filter: none;
+  background: rgb(32 29 25 / 12%);
+  transition: opacity 160ms ease-out;
+}
+.portal [data-slot='drawer-backdrop'][data-swiping] {
+  transition-duration: 0ms;
+}
+.nonModal [data-slot='drawer-backdrop'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.bottom [data-slot='drawer-viewport'] {
+  pointer-events: none;
+}
+.sheet {
+  max-height: 50dvh;
+  box-shadow: 0 -4px 18px #37352f0a;
+  pointer-events: auto;
+}
+.sheet[data-ending-style] {
+  pointer-events: none;
+}
+
+/* Keep the area behind the slide-out free of the drawer's overscroll fill. */
+.bottom [data-slot='drawer-viewport']::after,
+.sheet::after {
+  content: none;
+}
