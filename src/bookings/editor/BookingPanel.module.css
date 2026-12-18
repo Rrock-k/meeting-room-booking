@@ -7,13 +7,11 @@
   overflow: auto;
   transition:
     margin-right 210ms ease,
-    opacity 160ms ease,
-    visibility 210ms;
+    opacity 160ms ease;
 }
 .aside[inert] {
   margin-right: calc(-1 * var(--width));
   opacity: 0;
-  visibility: hidden;
 }
 .content {
   min-height: 0;
