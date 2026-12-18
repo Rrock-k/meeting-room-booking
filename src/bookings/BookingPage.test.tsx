@@ -127,6 +127,27 @@ it('does not prompt if a change is undone', async () => {
   expect(screen.queryByRole('button', { name: /Переместить бронь/ })).toBeNull()
 })
 
+it('opens the requested booking after discarding changes to a different booking', async () => {
+  const panel = await openEditor()
+  fireEvent.change(within(panel).getByLabelText('Название встречи'), { target: { value: 'Черновик' } })
+  fireEvent.click(button(/Ретроспектива спринта/))
+  const dialog = await screen.findByRole('alertdialog', { name: 'Отменить изменения?' })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Отменить изменения' }))
+  expect(screen.getByRole('heading', { name: 'Ретроспектива спринта' })).toBeTruthy()
+})
+
+it('moves desktop keyboard focus into the form and returns it on close', async () => {
+  renderCalendar()
+  await waitForCalendar()
+  const add = button('Новая бронь')
+  add.focus()
+  fireEvent.click(add)
+  const title = screen.getByLabelText('Название встречи')
+  expect(document.activeElement).toBe(title)
+  fireEvent.keyDown(title, { key: 'Escape' })
+  expect(document.activeElement).toBe(add)
+})
+
 it('leaves a new booking alone on an outside click', async () => {
   renderCalendar()
   await waitForCalendar()

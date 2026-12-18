@@ -77,6 +77,7 @@ export function BookingForm({
     >
       <div className={styles.titleRow}>
         <input
+          data-booking-focus=""
           className={styles.titleField}
           aria-label="Название встречи"
           placeholder="Добавить название"

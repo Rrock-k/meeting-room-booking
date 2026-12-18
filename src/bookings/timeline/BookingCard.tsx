@@ -19,6 +19,7 @@ export function BookingCard({ booking, active, past, onOpen }: Props) {
   return (
     <button
       className={`${styles.booking} ${palette.palette}`}
+      data-booking-card=""
       data-color={color ?? defaultBookingColor}
       data-active={active}
       data-past={past}

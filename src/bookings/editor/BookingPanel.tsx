@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { AutoHeight } from '@/components/AutoHeight'
 import { IconButton } from '@/components/IconButton'
@@ -51,6 +51,23 @@ export function BookingPanel({
   onClose,
   onHeightChange,
 }: Props) {
+  const aside = useRef<HTMLElement>(null)
+  const opener = useRef<HTMLElement>(null)
+  const panelKind = panel ? (panel.draft ? 'form' : 'details') : undefined
+  const bookingId = panel?.original?.id
+  useEffect(() => {
+    const element = aside.current
+    if (mobile || !element) return
+    const focused = document.activeElement
+    if (!panelKind) {
+      if (focused === document.body || element.contains(focused)) opener.current?.focus({ preventScroll: true })
+      opener.current = null
+      return
+    }
+    if (!opener.current && focused instanceof HTMLElement && !element.contains(focused)) opener.current = focused
+    element.querySelector<HTMLElement>('[data-booking-focus]')?.focus({ preventScroll: true })
+  }, [bookingId, mobile, panelKind])
+
   const { draft, original, error } = useLastDefined(panel) ?? {}
   // A create may already be in bookings while the form is sliding out.
   const formBookings = useLastDefined(panel && !saving ? bookings : undefined) ?? bookings
@@ -78,7 +95,7 @@ export function BookingPanel({
               <>
                 <header>
                   <span>Детали брони</span>
-                  <IconButton aria-label="Закрыть" onClick={onClose}>
+                  <IconButton data-booking-focus="" aria-label="Закрыть" onClick={onClose}>
                     <X />
                   </IconButton>
                 </header>
@@ -113,7 +130,7 @@ export function BookingPanel({
     )
 
   return (
-    <aside className={styles.aside} aria-label={label} inert={!panel}>
+    <aside ref={aside} className={styles.aside} aria-label={label} inert={!panel}>
       {content}
     </aside>
   )

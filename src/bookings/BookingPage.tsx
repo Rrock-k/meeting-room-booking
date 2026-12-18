@@ -20,7 +20,7 @@ import { useMobile } from './useMobile'
 import { useSchedule } from './useSchedule'
 import styles from './BookingPage.module.css'
 
-type PendingConfirmation = { type: 'delete' } | { type: 'discard'; destination?: CalendarPosition }
+type PendingConfirmation = { type: 'delete' } | { type: 'discard'; afterDiscard?: () => void }
 
 type BookingPageProps = {
   now: Date
@@ -67,7 +67,7 @@ export function BookingPage({ now, initialDate, testing }: BookingPageProps) {
 
   function requestNavigation(destination: CalendarPosition) {
     if (editor.writing) return
-    if (editor.dirty) setConfirm({ type: 'discard', destination })
+    if (editor.dirty) setConfirm({ type: 'discard', afterDiscard: () => calendar.goTo(destination) })
     else navigateTo(destination)
   }
 
@@ -77,9 +77,12 @@ export function BookingPage({ now, initialDate, testing }: BookingPageProps) {
 
   function openEditorAt(day: string, open: () => void) {
     if (editor.writing) return
-    if (editor.dirty) return requestClose()
-    calendar.focusDay(day)
-    open()
+    const activate = () => {
+      calendar.focusDay(day)
+      open()
+    }
+    if (editor.dirty) setConfirm({ type: 'discard', afterDiscard: activate })
+    else activate()
   }
 
   function startDraft(value: BookingDraft) {
@@ -126,15 +129,17 @@ export function BookingPage({ now, initialDate, testing }: BookingPageProps) {
   function confirmAction() {
     if (editor.writing || !confirm) return
     if (confirm.type === 'delete') editor.remove(closeEditor)
-    else if (confirm.destination) navigateTo(confirm.destination)
-    else closeEditor()
+    else {
+      closeEditor()
+      confirm.afterDiscard?.()
+    }
   }
 
   function handleOutsideClick(event: MouseEvent<HTMLDivElement>) {
     if (!original || !draft || confirm || editor.writing) return
     const target = event.target
     if (!(target instanceof Element) || !event.currentTarget.contains(target)) return
-    if (target.closest('aside, [role="dialog"], [data-booking-draft], [data-calendar-navigation]')) return
+    if (target.closest('aside, [role="dialog"], [data-booking-draft], [data-booking-card], [data-calendar-navigation]')) return
     event.stopPropagation()
     event.preventDefault()
     requestClose()
